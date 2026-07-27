@@ -224,6 +224,9 @@ function App() {
           <span>© 2026 Omoding Julius</span>
           <span>Information Systems & Technology</span>
         </div>
+        <div className="footer-bottom">
+          <p>Built with passion for digital solutions.</p>
+        </div>
       </footer>
     </main>
   );
