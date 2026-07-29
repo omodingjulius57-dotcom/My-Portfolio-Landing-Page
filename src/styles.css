@@ -62,9 +62,28 @@ main {
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
   color: #0d5755;
   font-size: 1rem;
   font-weight: 800;
+}
+
+.nav-profile-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid #0d5755;
+  box-shadow: 0 2px 6px rgba(13, 87, 85, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brand:hover .nav-profile-icon {
+  transform: scale(1.08);
+  box-shadow: 0 4px 10px rgba(13, 87, 85, 0.35);
 }
 
 .nav-links {

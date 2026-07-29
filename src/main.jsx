@@ -89,7 +89,8 @@ function App() {
       <div className="nav-bar">
         <nav className="site-nav" aria-label="Main navigation">
           <a className="brand" href="#home">
-            Omoding Julius
+            <img className="nav-profile-icon" src={profileImage} alt="Omoding Julius" />
+            <span>Omoding Julius</span>
           </a>
           <div className="nav-links">
             <a href="#about">About</a>
