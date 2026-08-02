@@ -5,6 +5,7 @@ import {
   Code2,
   Database,
   GitBranch,
+  GitFork,
   Mail,
   MessageCircle,
   MonitorCog,
@@ -56,19 +57,22 @@ const projects = [
     title: "Business Website Concept",
     description:
       "A responsive website layout designed to help small businesses present services clearly and attract new customers.",
-    tag: "Web Design"
+    tag: "Web Design",
+    github: "https://github.com/omodingjulius57-dotcom/My-Portfolio-Landing-Page"
   },
   {
     title: "Student Information System",
     description:
       "A database-focused concept for organizing student records, course details, and reporting workflows.",
-    tag: "Information Systems"
+    tag: "Information Systems",
+    github: "https://github.com/omodingjulius57-dotcom/My-Portfolio-Landing-Page"
   },
   {
     title: "Support Desk Workflow",
     description:
       "A simple process for tracking technical support requests and solving hardware, software, and network issues faster.",
-    tag: "Tech Support"
+    tag: "Tech Support",
+    github: "https://github.com/omodingjulius57-dotcom/My-Portfolio-Landing-Page"
   }
 ];
 
@@ -94,6 +98,7 @@ function App() {
           <div className="nav-links">
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
             <a href="#work">Work</a>
             <a href="#contact">Contact</a>
           </div>
@@ -160,6 +165,33 @@ function App() {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section className="section projects-section" id="projects">
+        <div className="section-heading">
+          <p className="section-label">Projects</p>
+          <h2>My projects, available on GitHub.</h2>
+        </div>
+        <div className="projects-grid">
+          {projects.map((project) => (
+            <article className="project-card" key={project.title}>
+              <span>{project.tag}</span>
+              <h3>{project.title}</h3>
+              <p>{project.description}</p>
+              <div className="project-links">
+                <a
+                  className="project-link"
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <GitFork size={16} aria-hidden="true" />
+                  View on GitHub
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
