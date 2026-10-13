@@ -63,14 +63,14 @@ const projects = [
   {
     title: "E-Katale Consumer App",
     description:
-      "This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app). .",
+      "A mobile app designed to help shoppers browse products, track orders, and enjoy a smoother digital buying experience.",
     tag: "Mobile App Development",
     github: "https://github.com/omodingjulius57-dotcom/ConsumerApp-.git"
   },
   {
-    title: "My Fortfolio Landing Page",
+    title: "My Portfolio Landing Page",
     description:
-      "This is my responsive portfolio landing page, an Information Systems and Technology student at Nkumba University. Built with React and Vite..",
+      "A responsive portfolio landing page for a student in Information Systems and Technology, built with React and Vite to showcase projects and services.",
     tag: "Web Application Development",
     github: "https://github.com/omodingjulius57-dotcom/My-Portfolio-Landing-Page.git"
   }
