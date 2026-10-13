@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowUpRight,
@@ -54,25 +54,25 @@ const skills = [
 
 const projects = [
   {
-    title: "Business Website Concept",
+    title: "E-Katale Landing Page",
     description:
-      "A responsive website layout designed to help small businesses present services clearly and attract new customers.",
+      "A responsive web page designed to help farmers, vendors, and consumers to connect and sell, buy fresh produce.",
     tag: "Web Design",
-    github: "https://github.com/omodingjulius57-dotcom/My-Portfolio-Landing-Page"
+    github: "https://github.com/Fire-monsters/Ekatale-landing-page.git"
   },
   {
-    title: "Student Information System",
+    title: "E-Katale Consumer App",
     description:
-      "A database-focused concept for organizing student records, course details, and reporting workflows.",
-    tag: "Information Systems",
-    github: "https://github.com/omodingjulius57-dotcom/My-Portfolio-Landing-Page"
+      "This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app). .",
+    tag: "Mobile App Development",
+    github: "https://github.com/omodingjulius57-dotcom/ConsumerApp-.git"
   },
   {
-    title: "Support Desk Workflow",
+    title: "My Fortfolio Landing Page",
     description:
-      "A simple process for tracking technical support requests and solving hardware, software, and network issues faster.",
-    tag: "Tech Support",
-    github: "https://github.com/omodingjulius57-dotcom/My-Portfolio-Landing-Page"
+      "This is my responsive portfolio landing page, an Information Systems and Technology student at Nkumba University. Built with React and Vite..",
+    tag: "Web Application Development",
+    github: "https://github.com/omodingjulius57-dotcom/My-Portfolio-Landing-Page.git"
   }
 ];
 
@@ -88,12 +88,29 @@ const socialLinks = [
 ];
 
 function App() {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const subject = encodeURIComponent(`Message from ${form.name || "your portfolio"}`);
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
+    );
+    window.location.href = `mailto:omodingjulius57@gmail.com?subject=${subject}&body=${body}`;
+  }
+
   return (
     <main>
       <div className="nav-bar">
         <nav className="site-nav" aria-label="Main navigation">
           <a className="brand" href="#home">
-            Omoding Julius
+            <img className="nav-profile-icon" src={profileImage} alt="Omoding Julius" />
+            <span>Omoding Julius</span>
           </a>
           <div className="nav-links">
             <a href="#about">About</a>
@@ -230,24 +247,48 @@ function App() {
               </a>
             ))}
           </div>
-        </div>
+</div>
 
-        <form className="contact-form">
+        <form className="contact-form" onSubmit={handleSubmit}>
           <label>
             Name
-            <input type="text" name="name" placeholder="Your name" />
+            <input
+              type="text"
+              name="name"
+              value={form.name}
+              onChange={handleChange}
+              placeholder="Your name"
+              required
+            />
           </label>
           <label>
             Email
-            <input type="email" name="email" placeholder="you@example.com" />
+            <input
+              type="email"
+              name="email"
+              value={form.email}
+              onChange={handleChange}
+              placeholder="you@example.com"
+              required
+            />
           </label>
           <label>
             Message
-            <textarea name="message" rows="5" placeholder="Tell me about your project" />
+            <textarea
+              name="message"
+              rows="5"
+              value={form.message}
+              onChange={handleChange}
+              placeholder="Tell me about your project"
+              required
+            />
           </label>
           <button className="button primary form-button" type="submit">
             Get in Touch <Send size={18} aria-hidden="true" />
           </button>
+          <p className="form-note">
+            This opens your email app with a message pre-filled to omodingjulius57@gmail.com.
+          </p>
         </form>
       </section>
 

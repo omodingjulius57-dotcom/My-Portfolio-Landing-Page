@@ -1,6 +1,6 @@
 # Omoding Julius — Landing Page
 
-This is my esponsive portfolio landing page, an Information Systems and Technology student at Nkumba University. Built with React and Vite.
+This is my responsive portfolio landing page, an Information Systems and Technology student at Nkumba University. Built with React and Vite.
 
 ## Tech Stack
 
