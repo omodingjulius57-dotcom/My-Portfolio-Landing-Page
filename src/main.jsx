@@ -73,7 +73,12 @@ const projects = [
       "A responsive portfolio landing page for a student in Information Systems and Technology, built with React and Vite to showcase projects and services.",
     tag: "Web Application Development",
     github: "https://github.com/omodingjulius57-dotcom/My-Portfolio-Landing-Page.git"
-  }
+  },
+  {
+    title: "Library Management Application",
+    description:
+      "The Library Management System is an Android application designed to help a library manage books, members, borrowing, and book returns. It is developed using Java in Android Studio and uses SQLite to store records locally on the device.",
+    github: "https://github.com/omodingjulius57-dotcom/Library-Management-App.git"}
 ];
 
 const socialLinks = [
