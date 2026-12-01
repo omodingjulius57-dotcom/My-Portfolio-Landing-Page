@@ -23,7 +23,7 @@ const skills = [
   {
     icon: Code2,
     title: "Programming",
-    items: "Python, React, React Native"
+    items: "Python, Java, Kotlin, React, React Native"
   },
   {
     icon: MonitorCog,
@@ -33,7 +33,7 @@ const skills = [
   {
     icon: Database,
     title: "Database Management",
-    items: "SQL, MySQL, database architecture"
+    items: "SQL, MySQL, database architecture, Supabase, Firebase"
   },
   {
     icon: GitBranch,
@@ -43,12 +43,12 @@ const skills = [
   {
     icon: MessageCircle,
     title: "Communication",
-    items: "Pumble and team collaboration"
+    items: "Pumble and team collaboration, Whatsapp, email, and other communication tools"
   },
   {
     icon: Wrench,
     title: "Technical Support",
-    items: "Hardware, software, and network troubleshooting"
+    items: "Hardware maintenance, troubleshooting, software installation (Windows installation, Linux softwares) "
   }
 ];
 
