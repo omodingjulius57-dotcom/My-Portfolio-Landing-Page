@@ -12,7 +12,7 @@ import {
   Send,
   Wrench
 } from "lucide-react";
-import profileImage from "./Assets/julius.png";
+import profileImage from "./Assets/J Omoding.png";
 import facebookIcon from "./Assets/Facebook Icon.png";
 import instagramIcon from "./Assets/Instagram Icon.png";
 import twitterIcon from "./Assets/Twitter Icon.png";
@@ -135,7 +135,7 @@ function App() {
       <div className="nav-bar">
         <nav className="site-nav" aria-label="Main navigation">
           <a className="brand" href="#home">
-            <img className="nav-profile-icon" src={profileImage} alt="Omoding Julius" />
+            <img className="nav-profile-icon" src={profileImage} alt="J Om" />
             <span>Omoding Julius</span>
           </a>
           <div className="nav-links">
