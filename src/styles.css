@@ -450,6 +450,23 @@ h3 {
   width: 100%;
 }
 
+.form-status {
+  border-radius: 8px;
+  font-size: 0.88rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.form-status.success {
+  background: rgba(13, 87, 85, 0.1);
+  color: #0d5755;
+}
+
+.form-status.error {
+  background: rgba(178, 34, 52, 0.1);
+  color: #b22234;
+}
+
 .form-note {
   color: #68767e;
   font-size: 0.82rem;

@@ -92,21 +92,42 @@ const socialLinks = [
   { label: "Twitter", href: "https://x.com/julius19744", icon: twitterIcon }
 ];
 
+// Formspree endpoint — create a free form at https://formspree.io, link it to
+// omodingjulius57@gmail.com, then paste the form ID here (the part after the /).
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+
 function App() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
 
   function handleChange(e) {
     const { name, value } = e.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    const subject = encodeURIComponent(`Message from ${form.name || "your portfolio"}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
-    );
-    window.location.href = `mailto:omodingjulius57@gmail.com?subject=${subject}&body=${body}`;
+    setStatus("sending");
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          _replyto: form.email,
+          message: form.message
+        })
+      });
+      if (!response.ok) throw new Error("Send failed");
+      setStatus("success");
+      setForm({ name: "", email: "", message: "" });
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -255,6 +276,18 @@ function App() {
 </div>
 
         <form className="contact-form" onSubmit={handleSubmit}>
+          {status === "success" && (
+            <p className="form-status success" role="status">
+              Thank you! Your message has been sent. I will reply to you at the email
+              you provided.
+            </p>
+          )}
+          {status === "error" && (
+            <p className="form-status error" role="alert">
+              Something went wrong sending your message. Please try again, or email me
+              directly at omodingjulius57@gmail.com.
+            </p>
+          )}
           <label>
             Name
             <input
@@ -288,11 +321,15 @@ function App() {
               required
             />
           </label>
-          <button className="button primary form-button" type="submit">
-            Get in Touch <Send size={18} aria-hidden="true" />
+          <button
+            className="button primary form-button"
+            type="submit"
+            disabled={status === "sending"}
+          >
+            {status === "sending" ? "Sending..." : "Get in Touch"} <Send size={18} aria-hidden="true" />
           </button>
           <p className="form-note">
-            This opens your email app with a message pre-filled to omodingjulius57@gmail.com.
+            Your message is sent securely — no email app needed.
           </p>
         </form>
       </section>
